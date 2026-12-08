@@ -11,6 +11,9 @@ Vendure (repository `boutique`), whose Admin API and MCP server replace the Odoo
 Leboncoin synchronisation is planned there (`boutique/docs/conception/09-leboncoin.md`). Check that
 document before extending the Odoo code.
 
+Decisions on the extension are recorded in [`docs/decisions/`](docs/decisions/README.md). Add a
+record when you take a new one.
+
 ## Layout
 
 | Path | Role |
