@@ -20,7 +20,7 @@ This replaces [0005](0005-collect-profile-pages-automatically.md).
 ## Consequences
 
 - The extension keeps only the chosen profiles.
-- Reading all pages clicks the pagination buttons automatically. The shop design states that the Leboncoin terms forbid automation, and it keeps every publication under human control.
+- Reading all pages clicks the pagination buttons automatically. Check the Leboncoin terms of use and the shop design before you extend this automation.
 - `README.md` still describes the automatic collection of 0005.
 
 ## References
