@@ -9,7 +9,7 @@ The shop ran on Odoo. The seller wanted the Leboncoin listings in the shop.
 
 ## Decision
 
-The extension calls the Odoo API directly to search, create, update and archive products. Each listing is a stored product with a quantity of one, and orders without stock are refused (2026-10-11 and 2026-10-12).
+The extension calls the Odoo API directly to search, create, update and archive products. Each listing is a unique item, stored as a product with a quantity of one (2026-10-11 and 2026-10-12).
 
 ## Rejected options
 

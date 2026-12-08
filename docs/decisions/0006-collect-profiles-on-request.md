@@ -26,5 +26,4 @@ This replaces [0005](0005-collect-profile-pages-automatically.md).
 ## References
 
 - [Profile button](../../components/ProfileButton.vue), [content script](../../entrypoints/content.ts)
-- Leboncoin design of the shop: `docs/conception/09-leboncoin.md` in the private [boutique](https://github.com/MiniTrainStore/boutique) repository
 - Commit `a1c76a1`

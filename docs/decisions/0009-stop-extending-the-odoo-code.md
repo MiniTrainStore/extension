@@ -9,7 +9,7 @@ The shop now runs on Vendure, in the `boutique` repository. The extension was wr
 
 ## Decision
 
-Do not extend the Odoo code without checking the shop design first. The Vendure Admin API and the MCP server of the shop replace the Odoo calls. The Leboncoin synchronisation is planned in the shop, with the shop as the source of truth.
+Do not add features to the Odoo code. The Vendure Admin API and the MCP server of the shop replace the Odoo calls.
 
 This replaces [0004](0004-export-listings-to-odoo.md) and [0008](0008-manage-manual-odoo-products.md).
 
@@ -20,10 +20,9 @@ This replaces [0004](0004-export-listings-to-odoo.md) and [0008](0008-manage-man
 ## Consequences
 
 - The code in `utilities/odoo.ts` is still present and still calls Odoo.
-- The future role of the extension is not decided. The shop design does not mention it.
+- A later record will decide the future role of the extension.
 
 ## References
 
 - [`AGENTS.md`](../../AGENTS.md)
-- Shop design: `docs/conception/09-leboncoin.md` and `12-mcp.md` in the private [boutique](https://github.com/MiniTrainStore/boutique) repository
 - Commit `1310597`

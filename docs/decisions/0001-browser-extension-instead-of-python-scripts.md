@@ -19,10 +19,9 @@ A browser extension reads the listings from the Leboncoin pages that the user op
 
 - The extension runs in the browser of the user, with an interface for non-technical use.
 - The extension depends on the HTML of Leboncoin. A change of the site breaks the selectors, and they need an update.
-- The scripts were removed from the former repository on 2026-03-08.
+- The scripts were removed from the former repository, now the [workspace](https://github.com/MiniTrainStore/espace-de-travail), on 2026-03-08 (commit `d20c905`).
 
 ## References
 
 - [Selectors](../../utilities/profile/selectors.ts)
-- Leboncoin design of the shop: `docs/conception/09-leboncoin.md` in the private [boutique](https://github.com/MiniTrainStore/boutique) repository
 - Commit `3e83d3d`

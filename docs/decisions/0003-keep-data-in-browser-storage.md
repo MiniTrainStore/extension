@@ -19,7 +19,7 @@ Store all of it in the local storage of the extension. Run no server. Import and
 
 - Nothing to host or to secure on a server.
 - The data stays in one browser profile. It is lost with the profile if there is no export.
-- The settings include the Odoo URL and API key. The exported file contains them: treat it as a secret. This conflicts with the rule in `AGENTS.md` that forbids to store API keys.
+- The settings include the Odoo URL and API key, and the exported settings file contains them. Keep that file private.
 
 ## References
 
