@@ -15,7 +15,8 @@
     "postinstall": "wxt prepare",
     "format": "prettier --write .",
     "lint": "eslint . --ext .ts,.vue",
-    "lint:fix": "eslint . --ext .ts,.vue --fix"
+    "lint:fix": "eslint . --ext .ts,.vue --fix",
+    "test": "vitest run"
   },
   "dependencies": {
     "@vueuse/core": "^14.2.1",
@@ -37,10 +38,12 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-vue": "^10.8.0",
     "globals": "^17.3.0",
+    "happy-dom": "^21.0.4",
     "prettier": "3.8.1",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.56.1",
+    "vitest": "^4.1.12",
     "vue-tsc": "^3.2.4",
     "wxt": "^0.20.17"
   }
