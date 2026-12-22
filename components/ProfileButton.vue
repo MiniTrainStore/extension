@@ -37,9 +37,17 @@ function scrapeAllPages() {
 
   isLoading.value = true;
 
-  scrapeProfileAllPages(currentUserIdentifier).finally(() => {
-    isLoading.value = false;
-  });
+  scrapeProfileAllPages(currentUserIdentifier)
+    .then((result) => {
+      if (result === "partial" || result === "empty") {
+        alert(
+          "Récupération incomplète : aucune annonce n'est marquée comme retirée.",
+        );
+      }
+    })
+    .finally(() => {
+      isLoading.value = false;
+    });
 }
 </script>
 
