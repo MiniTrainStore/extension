@@ -1,6 +1,6 @@
 {
   "name": "mini-train-store",
-  "description": "A browser extension for managing mini train collections.",
+  "description": "Browser extension that imports the Leboncoin listings of Mini Train Store.",
   "private": true,
   "version": "0.0.0",
   "type": "module",

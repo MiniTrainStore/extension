@@ -17,7 +17,7 @@ export async function setupShadowUi(
 ) {
   // Create Shadow DOM UI
   const ui = await createShadowRootUi(ctx, {
-    name: "volte-ui",
+    name: "mini-train-store-ui",
     position: "overlay",
     anchor: "body",
     onMount: (container) => {
@@ -29,7 +29,7 @@ export async function setupShadowUi(
 
       // Create app container
       const appContainer = document.createElement("div");
-      appContainer.setAttribute("data-volte-ui", "true");
+      appContainer.setAttribute("data-mini-train-store-ui", "true");
 
       appContainer.style.zoom = getZoomFactor().toString();
       container.appendChild(appContainer);

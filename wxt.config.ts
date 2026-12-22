@@ -24,7 +24,7 @@ export default defineConfig({
     name: "Mini Train Store",
     version: "0.1.0",
     description:
-      "Une extension pour suivre les prix des produits sur différents sites de e-commerce.",
+      "Importe les annonces Leboncoin de la boutique Mini Train Store dans la boutique.",
     permissions: ["storage", "sidePanel"],
     host_permissions: ["<all_urls>"],
     sidebar_action: {
@@ -37,6 +37,7 @@ export default defineConfig({
     },
     browser_specific_settings: {
       gecko: {
+        // Do not change: an installed extension loses its data.
         id: "@volte",
       },
     },
