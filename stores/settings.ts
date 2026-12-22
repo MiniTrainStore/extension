@@ -14,13 +14,15 @@ import { defineWxtStore } from "@/utilities/wxt-store";
 export const SETTINGS_KEY = "miniTrainStoreSettings";
 
 export const useSettingsStore = defineWxtStore(SETTINGS_KEY, {
-  state: () => DEFAULT_SETTINGS,
+  // A copy: the store must not change the default values.
+  state: () => structuredClone(DEFAULT_SETTINGS),
   actions: (state) => ({
     reset() {
-      state.categories = DEFAULT_SETTINGS.categories;
-      state.tags = DEFAULT_SETTINGS.tags;
-      state.odoo = { ...DEFAULT_SETTINGS.odoo };
-      state.profiles = DEFAULT_SETTINGS.profiles;
+      const defaults = structuredClone(DEFAULT_SETTINGS);
+      state.categories = defaults.categories;
+      state.tags = defaults.tags;
+      state.odoo = defaults.odoo;
+      state.profiles = defaults.profiles;
     },
     addProfile(userIdentifier: string, displayName: string) {
       state.profiles[userIdentifier] = {

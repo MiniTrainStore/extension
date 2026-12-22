@@ -21,7 +21,7 @@ const settings = useSettingsStore();
 function resetSettings() {
   if (
     confirm(
-      "Êtes-vous sûr de vouloir réinitialiser les paramètres ? Cette action est irréversible.",
+      "Êtes-vous sûr de vouloir réinitialiser les paramètres ? Les profils et les annonces récupérées sont aussi effacés. Cette action est irréversible.",
     )
   ) {
     settings.reset();
