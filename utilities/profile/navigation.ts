@@ -6,23 +6,12 @@ import {
   parseProfilePage,
 } from "@/utilities/profile/parsing";
 import { ARTICLES_SELECTOR } from "./selectors";
+import { waitUntil } from "@/utilities/wait";
 
-export async function waitForProfilePageLoad(): Promise<void> {
-  // Wait for articles to load
-  return new Promise((resolve) => {
-    const checkArticles = () => {
-      const articles = document.querySelectorAll(ARTICLES_SELECTOR);
-      console.log(`Found ${articles.length} articles, profile page is loaded`);
-      if (articles.length > 0) {
-        resolve();
-      } else {
-        setTimeout(checkArticles, 500);
-      }
-    };
-
-    // Start checking after a short delay
-    setTimeout(checkArticles, 1000);
-  });
+export function waitForProfilePageLoad(): Promise<boolean> {
+  return waitUntil(
+    () => document.querySelectorAll(ARTICLES_SELECTOR).length > 0,
+  );
 }
 
 export async function scrapeProfileCurrentPage(
@@ -65,6 +54,13 @@ export async function scrapeProfileAllPages(userIdentifier: string) {
 
   console.log(`Found ${totalPages} pages to scrape`);
 
+  // A profile with one page can have no pagination.
+  if (totalPages === 0) {
+    Object.assign(allProducts, parseProfilePage().products);
+  }
+
+  let isComplete = true;
+
   for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
     // Navigate to next page if not the last one
     const nextPageButton = getProfilePaginationButton(pageNum);
@@ -74,6 +70,7 @@ export async function scrapeProfileAllPages(userIdentifier: string) {
       await new Promise((resolve) => setTimeout(resolve, 2000));
     } else {
       console.log("No next page button found or disabled");
+      isComplete = false;
       break;
     }
 
@@ -90,5 +87,9 @@ export async function scrapeProfileAllPages(userIdentifier: string) {
     );
   }
 
-  settings.updateProductListing(userIdentifier, allProducts, true);
+  // A walk that read nothing says nothing about the listings. Only a complete
+  // walk shows that a listing is gone.
+  if (Object.keys(allProducts).length === 0) return;
+
+  settings.updateProductListing(userIdentifier, allProducts, isComplete);
 }

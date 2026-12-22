@@ -11,7 +11,8 @@ Decisions that span several repositories are in the [workspace records](https://
 | [0003](0003-keep-data-in-browser-storage.md) | Keep the data in the browser storage, with no backend | Accepted | 2026-02-19 |
 | [0004](0004-export-listings-to-odoo.md) | Export the listings from the extension to Odoo | Superseded by 0009 | 2026-02-19 |
 | [0005](0005-collect-profile-pages-automatically.md) | Collect a profile page automatically on visit | Superseded by 0006 | 2026-02-19 |
-| [0006](0006-collect-profiles-on-request.md) | Collect the listings of a profile on request | Accepted | 2026-03-02 |
+| [0006](0006-collect-profiles-on-request.md) | Collect the listings of a profile on request | Superseded by 0010 | 2026-03-02 |
 | [0007](0007-classify-listings-with-editable-patterns.md) | Classify the listings with editable patterns | Accepted | 2026-03-07 |
 | [0008](0008-manage-manual-odoo-products.md) | Manage the manual Odoo products in the extension | Superseded by 0009 | 2026-04-12 |
 | [0009](0009-stop-extending-the-odoo-code.md) | Stop extending the Odoo code | Accepted | 2026-11-17 |
+| [0010](0010-act-on-leboncoin-on-request-only.md) | Act on Leboncoin only when the seller presses a button | Accepted | 2026-12-22 |

@@ -1,6 +1,6 @@
 # 0006. Collect the listings of a profile on request
 
-- Status: Accepted
+- Status: Superseded by 0010
 - Date: 2026-03-02
 
 ## Context

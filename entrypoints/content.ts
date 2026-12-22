@@ -1,10 +1,7 @@
 import { waitForProfilePageLoad } from "@/utilities/profile/navigation";
 import { getProfileIdentifierFromUrl } from "@/utilities/profile/location";
 import { getProductIdentifierFromUrl } from "@/utilities/product/location";
-import {
-  scrapeProductDetails,
-  waitForProductPageLoad,
-} from "@/utilities/product/navigation";
+import { waitForProductPageLoad } from "@/utilities/product/navigation";
 import { setupProfileButton } from "./content/profile-button";
 import { ContentScriptContext } from "wxt/utils/content-script-context";
 import { setupProductButton } from "./content/product-button";
@@ -51,19 +48,22 @@ function checkAndHandlePage(ctx: ContentScriptContext) {
   }
 
   if (userIdentifier) {
-    // Wait for page to load, then scrape automatically
-    waitForProfilePageLoad().then(() => {
+    // Wait for the page, then add the button. Only a press of the seller
+    // reads the listings.
+    waitForProfilePageLoad().then((loaded) => {
+      if (!loaded) return;
       setupProfileButton(ctx).then((ui) => {
         profileButtonUi = ui;
       });
     });
   } else if (productIdentifier) {
-    // Wait for page to load, then scrape details
-    waitForProductPageLoad().then(() => {
+    // Wait for the page, then add the button. Only a press of the seller
+    // clicks on the page and reads the details.
+    waitForProductPageLoad().then((loaded) => {
+      if (!loaded) return;
       setupProductButton(ctx).then((ui) => {
         productButtonUi = ui;
       });
-      scrapeProductDetails();
     });
   }
 }

@@ -13,32 +13,46 @@ const currentProductIdentifier = getProductIdentifierFromUrl(
 
 const isLoading = ref(false);
 
-const product = settings.getProduct(currentProductIdentifier || "");
+// Computed: the store can load its data after the button appears.
+const product = computed(() =>
+  settings.getProduct(currentProductIdentifier || ""),
+);
 
 async function updateProductDetails() {
   if (!currentProductIdentifier) return;
 
   isLoading.value = true;
 
-  const product = await parseProductDetails().finally(() => {
+  try {
+    settings.updateProductDetail(
+      currentProductIdentifier,
+      await parseProductDetails(),
+    );
+  } catch (error) {
+    console.error("Error reading the ad details:", error);
+    alert("Impossible de lire les détails de cette annonce.");
+  } finally {
     isLoading.value = false;
-  });
-
-  settings.updateProductDetail(currentProductIdentifier, product);
+  }
 }
 </script>
 
 <template>
   <div class="fixed bottom-4 right-4 z-50">
     <Button
-      v-if="product && product.detail"
+      v-if="product"
       variant="outline"
+      :disabled="isLoading"
       @click="updateProductDetails"
     >
       <RefreshCw
         :class="['w-4', 'h-4', 'mr-2', isLoading ? 'animate-spin' : '']"
       />
-      Mettre à jour les détails de ce produit
+      {{
+        product.detail
+          ? "Mettre à jour les détails de ce produit"
+          : "Récupérer les détails de ce produit"
+      }}
     </Button>
   </div>
 </template>
