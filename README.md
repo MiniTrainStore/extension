@@ -13,7 +13,7 @@ A browser extension built with WXT and Vue 3 to automatically scrape and track l
 
 1. Install the extension in your browser.
 2. Open the settings tab. Enter the address and the API key of the shop.
-3. Open your profile page on leboncoin.fr. Press « Ajouter ce profil », reload the page, then press « Récupérer toutes les annonces ».
+3. Open your profile page on leboncoin.fr. Press « Ajouter ce profil », then press « Récupérer toutes les annonces ».
 4. Open a listing. Press « Récupérer les détails de ce produit ».
 5. Open the extension from the browser toolbar to see and export the listings.
 

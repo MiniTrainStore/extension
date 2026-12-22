@@ -11,8 +11,8 @@ const settings = useSettingsStore();
 const currentUserIdentifier =
   getProfileIdentifierFromUrl(new URL(window.location.href)) || "";
 
-const isProfileRegistered = settings.isProfileAdded(
-  currentUserIdentifier || "",
+const isProfileRegistered = computed(() =>
+  settings.isProfileAdded(currentUserIdentifier),
 );
 
 const isLoading = ref(false);
@@ -33,7 +33,7 @@ function addProfile() {
 }
 
 function scrapeAllPages() {
-  if (!isProfileRegistered) return;
+  if (!isProfileRegistered.value) return;
 
   isLoading.value = true;
 
