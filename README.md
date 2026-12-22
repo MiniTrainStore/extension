@@ -1,6 +1,6 @@
 # Leboncoin Scraper Extension
 
-A browser extension built with WXT and Vue 3 to automatically scrape and track listings from leboncoin.fr profiles.
+A browser extension built with WXT and Vue 3. It collects the listings of a leboncoin.fr profile when the seller asks for it, and exports them to the former Odoo shop.
 
 ## Features
 
