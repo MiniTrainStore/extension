@@ -108,3 +108,30 @@ describe("exportProduct", () => {
     expect(result.productId).toBe(7);
   });
 });
+
+describe("update of a product", () => {
+  beforeEach(() => {
+    useSettingsStore().odoo.value.url = "https://shop.example.com";
+  });
+
+  it("does not erase the main photo when the listing has none", async () => {
+    const odoo = simulateOdoo([{ id: 7, active: true }]);
+
+    await exportProduct(listing("Très bon état"));
+
+    expect(odoo.writes[0]).not.toHaveProperty("vals.image_1920");
+  });
+
+  it.each([undefined, ""])(
+    "is refused for an active listing with the details %j",
+    async (description) => {
+      const odoo = simulateOdoo([{ id: 7, active: true }]);
+
+      const result = await exportProduct(listing(description));
+
+      expect(result.success).toBe(false);
+      expect(result.error).toContain("Détails de l'annonce manquants");
+      expect(odoo.writes).toEqual([]);
+    },
+  );
+});

@@ -780,7 +780,6 @@ async function productToOdooDict(
     product_tag_ids: [[6, 0, tagsIds]],
     taxes_id: [[6, 0, [taxId]]],
     publish_date: publishDate,
-    image_1920: "", // to be set if firstImage is available
   };
 
   console.log("Product data before images and category:", productData);
@@ -845,6 +844,13 @@ async function updateProduct(
   productId: number,
   product: CombinedProduct,
 ): Promise<void> {
+  // Without the details, the update replaces the text of the product.
+  if (!product.detail?.description) {
+    throw new Error(
+      "Détails de l'annonce manquants : mise à jour bloquée. Ouvrez l'annonce et récupérez ses détails.",
+    );
+  }
+
   const productData = await productToOdooDict(product);
 
   await requestOdoo("product.template", "write", {
