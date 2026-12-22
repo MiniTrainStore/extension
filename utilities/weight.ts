@@ -5,14 +5,16 @@ export function getWeightFromProduct(
 ): { weight: number; weightUomName: string } | null {
   // Match lines like: "masse : 31 g", "poids: 0,45 kg", "Poids 450 grammes"
   const weightRegex =
-    /(?:^|\n)\s*(?:masse|poids)\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*(kg|kgs|kilogramme?s?|g|grs|gr|gramme?s?)\b/i;
+    /(?:^|\n)\s*(?:[-*•]\s*)?(?:masse|poids)\s*[:=]?\s*(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d+(?:[.,]\d+)?)\s*(kg|kgs|kilogramme?s?|g|grs|gr|gramme?s?)\b/i;
   const match = product.detail?.description.match(weightRegex);
 
   if (!match) {
     return null;
   }
 
-  const rawValue = Number.parseFloat(match[1].replace(",", "."));
+  const rawValue = Number.parseFloat(
+    match[1].replace(/\s/g, "").replace(",", "."),
+  );
   if (!Number.isFinite(rawValue)) {
     return null;
   }
