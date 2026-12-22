@@ -16,6 +16,7 @@ import {
   FieldDescription,
   FieldSeparator,
 } from "@/components/ui/field";
+import { compilePattern } from "@/utilities/pattern";
 
 const settings = useSettingsStore();
 
@@ -108,6 +109,12 @@ const moveTagDown = (index: number) => {
                 v-model="tag.pattern"
                 placeholder="^[A-Z0-9]+$"
               />
+              <p
+                v-if="!compilePattern(tag.pattern)"
+                class="text-xs text-destructive"
+              >
+                Motif invalide : il est ignoré.
+              </p>
               <p class="text-xs text-muted-foreground">
                 Exemples: \bjouef\b, \blima\b, locomotive.*
               </p>

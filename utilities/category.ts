@@ -1,13 +1,15 @@
 import { useSettingsStore } from "@/stores/settings";
 import { CombinedProduct } from "./settings";
+import { compilePattern } from "./pattern";
 
 export const COMPILED_CATEGORIES = computed(() => {
   const settings = useSettingsStore();
 
-  return settings.categories.value.map((cat) => ({
-    ...cat,
-    regex: new RegExp(cat.pattern, "i"),
-  }));
+  // An invalid pattern must not stop the classification with the other ones.
+  return settings.categories.value.flatMap((cat) => {
+    const regex = compilePattern(cat.pattern);
+    return regex ? [{ ...cat, regex }] : [];
+  });
 });
 
 export function getCategoryForProduct(product: CombinedProduct): string | null {

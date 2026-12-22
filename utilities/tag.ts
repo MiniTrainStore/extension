@@ -1,13 +1,15 @@
 import { useSettingsStore } from "@/stores/settings";
 import { CombinedProduct } from "./settings";
+import { compilePattern } from "./pattern";
 
 export const COMPILED_TAGS = computed(() => {
   const settings = useSettingsStore();
 
-  return settings.tags.value.map((tag) => ({
-    ...tag,
-    regex: new RegExp(tag.pattern, "i"),
-  }));
+  // An invalid pattern must not stop the classification with the other ones.
+  return settings.tags.value.flatMap((tag) => {
+    const regex = compilePattern(tag.pattern);
+    return regex ? [{ ...tag, regex }] : [];
+  });
 });
 
 export function getTagsForProduct(product: CombinedProduct): string[] {

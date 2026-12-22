@@ -16,6 +16,7 @@ import {
   FieldDescription,
   FieldSeparator,
 } from "@/components/ui/field";
+import { compilePattern } from "@/utilities/pattern";
 
 const settings = useSettingsStore();
 
@@ -112,6 +113,12 @@ const moveCategoryDown = (index: number) => {
                 v-model="category.pattern"
                 placeholder="locomotive|autorail"
               />
+              <p
+                v-if="!compilePattern(category.pattern)"
+                class="text-xs text-destructive"
+              >
+                Motif invalide : il est ignoré.
+              </p>
               <p class="text-xs text-muted-foreground">
                 Exemples: \bwagon\b, locomotive|motrice, voiture.*
               </p>
