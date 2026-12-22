@@ -143,7 +143,7 @@ async function requestOdoo(
 }
 
 function stringToHtml(str: string): string {
-  str = str.replace("\\n", "<br/>").replace(/\n/g, "<br/>");
+  str = str.replace("\\n", "<br/>").replace(/\r?\n/g, "<br/>");
   return str;
 }
 
@@ -716,6 +716,16 @@ async function loadImages(
   return { firstImage, additionalImages };
 }
 
+/** The text of a listing is untrusted: escape it and keep the line breaks. */
+export function listingDescriptionToHtml(
+  description: string,
+  listingUrl: string,
+): string {
+  // `href` percent-encodes the characters that could close the attribute.
+  const url = new URL(listingUrl).href.replace(/&/g, "&amp;");
+  return `${plainTextToHtml(description)}<br/><br/>Disponible également sur <a href="${url}" target="_blank">leboncoin</a>.`;
+}
+
 // Convert product to Odoo data format
 async function productToOdooDict(
   product: CombinedProduct,
@@ -730,9 +740,10 @@ async function productToOdooDict(
   const category = getCategoryForProduct(product);
   const taxId = await getTaxId();
 
-  const description = product.detail?.description || "";
-  const descriptionWithLink = `${description}\n\nDisponible également sur <a href="${product.listing.url}" target="_blank">leboncoin</a>.`;
-  const descriptionHtml = stringToHtml(descriptionWithLink);
+  const descriptionHtml = listingDescriptionToHtml(
+    product.detail?.description || "",
+    product.listing.url,
+  );
   const extractedWeight = getWeightFromProduct(product);
 
   const { firstImage, additionalImages } = await loadImages(product);
