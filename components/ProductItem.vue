@@ -19,6 +19,7 @@ import { openUrl } from "@/utilities/browser";
 import Button from "./ui/button/Button.vue";
 import { formatDate } from "@/utilities/format";
 import { getWeightFromProduct } from "@/utilities/weight";
+import { hasPrice, MISSING_PRICE_MESSAGE } from "@/utilities/price";
 
 const props = withDefaults(
   defineProps<{
@@ -39,6 +40,13 @@ const emit = defineEmits(["exportProduct", "selectProduct"]);
 const isExporting = ref(false);
 
 const weigth = computed(() => getWeightFromProduct(props.product));
+
+// A sold listing needs no price: its export only archives the product.
+const isExportBlocked = computed(
+  () =>
+    props.product.listing.state === ProductState.ACTIVE &&
+    !hasPrice(props.product.listing.price),
+);
 
 const ProductStateColors: Record<ProductState, string> = {
   [ProductState.ACTIVE]: "bg-green-100 text-green-800",
@@ -62,8 +70,8 @@ async function exportProduct(product: CombinedProduct) {
 
   await odoo
     .exportProduct(product)
-    .catch((error) => {
-      console.error("Error exporting product:", error);
+    .then((result) => {
+      if (!result.success) alert(`Échec de l'export : ${result.error}`);
     })
     .finally(() => {
       isExporting.value = false;
@@ -103,7 +111,10 @@ function selectProduct() {
               props.product.listing.state
             }}
           </Badge>
-          <Badge variant="outline"> {{ props.product.listing.price }} €</Badge>
+          <Badge v-if="hasPrice(props.product.listing.price)" variant="outline">
+            {{ props.product.listing.price.toLocaleString("fr-FR") }} €
+          </Badge>
+          <Badge v-else class="bg-red-100 text-red-800">Prix illisible</Badge>
           <Badge variant="outline">
             {{ formatDate(props.product.listing.date) }}
           </Badge>
@@ -119,6 +130,12 @@ function selectProduct() {
             }}
             {{ weigth!.weightUomName }}
           </Badge>
+        </ItemDescription>
+        <ItemDescription
+          v-if="props.allowExport && isExportBlocked"
+          class="text-destructive"
+        >
+          {{ MISSING_PRICE_MESSAGE }}
         </ItemDescription>
         <ItemDescription v-if="props.showMetadata">
           Catégorie :
@@ -163,8 +180,9 @@ function selectProduct() {
             size="sm"
             :class="['w-full', 'justify-center', OdooStateColors[odooState]]"
             :disabled="
-              !props.product.detail &&
-              odooState === odoo.OdooProductState.NOT_FOUND
+              isExportBlocked ||
+              (!props.product.detail &&
+                odooState === odoo.OdooProductState.NOT_FOUND)
             "
             @click="exportProduct(props.product)"
           >

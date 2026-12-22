@@ -4,6 +4,7 @@ import { CombinedProduct, ProductState } from "@/utilities/settings";
 import { getTagsForProduct } from "@/utilities/tag";
 import { z } from "zod";
 import { getWeightFromProduct } from "@/utilities/weight";
+import { hasPrice, MISSING_PRICE_MESSAGE } from "@/utilities/price";
 
 // Caches
 const TAGS_ID_CACHE: Map<string, number> = new Map();
@@ -102,7 +103,7 @@ export interface ProductTemplateRequest {
   weight?: number;
   weight_uom_name?: string;
   //create_date: string;
-  publish_date: string;
+  publish_date?: string;
   //write_date: string;
   image_1920?: string; // base64-encoded image
   categ_id?: number; // category ID
@@ -719,6 +720,11 @@ async function loadImages(
 async function productToOdooDict(
   product: CombinedProduct,
 ): Promise<ProductTemplateRequest> {
+  const price = product.listing.price;
+  if (!hasPrice(price)) {
+    throw new Error(MISSING_PRICE_MESSAGE);
+  }
+
   const tags = getTagsForProduct(product);
   const tagsIds = await Promise.all(tags.map((tag) => getTagId(tag)));
   const category = getCategoryForProduct(product);
@@ -732,14 +738,17 @@ async function productToOdooDict(
   const { firstImage, additionalImages } = await loadImages(product);
 
   // Odoo expects UTC datetime in format: YYYY-MM-DD HH:MM:SS
-  const createdDate = new Date(product.listing.date)
-    .toISOString()
-    .replace("T", " ")
-    .split(".")[0];
+  // An unknown date keeps the date that Odoo holds.
+  const publishDate = product.listing.date
+    ? new Date(product.listing.date)
+        .toISOString()
+        .replace("T", " ")
+        .split(".")[0]
+    : undefined;
 
   const productData: ProductTemplateRequest = {
     name: product.listing.title,
-    list_price: product.listing.price,
+    list_price: price,
     default_code: product.identifier,
     website_published: true,
     type: "consu",
@@ -749,9 +758,7 @@ async function productToOdooDict(
     description_ecommerce: descriptionHtml,
     product_tag_ids: [[6, 0, tagsIds]],
     taxes_id: [[6, 0, [taxId]]],
-    //create_date: createdDate,
-    publish_date: createdDate,
-    //write_date: createdDate,
+    publish_date: publishDate,
     image_1920: "", // to be set if firstImage is available
   };
 
@@ -896,7 +903,7 @@ export async function exportProduct(
     console.error(`Error exporting product ${product.listing.title}:`, error);
     return {
       success: false,
-      error: String(error),
+      error: error instanceof Error ? error.message : String(error),
     };
   }
 }

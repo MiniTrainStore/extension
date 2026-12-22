@@ -8,9 +8,9 @@ export enum ProductState {
 // Listing: Basic info scraped from profile pages
 export interface ProductListing {
   title: string;
-  price: number;
+  price: number | null; // null when the price is missing or unreadable
   url: string;
-  date: string;
+  date: string | null; // null when the date is unreadable
   state: ProductState;
   thumbnail: string; // Thumbnail image from listing card
   scrapedAt: string; // ISO date string - when this listing was scraped

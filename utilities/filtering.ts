@@ -33,6 +33,10 @@ export function getProductStatistics(
 
   return stats;
 }
+function getTime(date: string | null): number {
+  return new Date(date ?? 0).getTime() || 0;
+}
+
 export function filterAndSortProducts(
   products: CombinedProduct[],
   filters: {
@@ -60,14 +64,17 @@ export function filterAndSortProducts(
   });
 
   if (orderBy === "date") {
-    filtered = filtered.sort((a, b) => {
-      const dateA = new Date(a.listing.date).getTime();
-      const dateB = new Date(b.listing.date).getTime();
-
-      return dateB - dateA; // Newest first
-    });
+    filtered = filtered.sort(
+      // Newest first, unknown dates last.
+      (a, b) => getTime(b.listing.date) - getTime(a.listing.date),
+    );
   } else if (orderBy === "price") {
-    filtered = filtered.sort((a, b) => a.listing.price - b.listing.price); // Lowest price first
+    filtered = filtered.sort(
+      // Lowest price first, unknown prices last.
+      (a, b) =>
+        (a.listing.price ?? Number.MAX_VALUE) -
+        (b.listing.price ?? Number.MAX_VALUE),
+    );
   }
 
   return filtered;
