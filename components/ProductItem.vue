@@ -66,6 +66,16 @@ async function exportProduct(product: CombinedProduct) {
     return; // Prevent multiple clicks
   }
 
+  // The export of a listing that is not for sale archives its product.
+  if (
+    product.listing.state !== ProductState.ACTIVE &&
+    !confirm(
+      `Archiver dans la boutique le produit de l'annonce « ${product.listing.title} » ?`,
+    )
+  ) {
+    return;
+  }
+
   isExporting.value = true;
 
   await odoo
@@ -189,6 +199,10 @@ function selectProduct() {
             <Spinner v-if="isExporting" class="w-4 h-4" />
             <span v-if="odooState === odoo.OdooProductState.NOT_FOUND"
               >Exporter</span
+            >
+            <span
+              v-else-if="props.product.listing.state !== ProductState.ACTIVE"
+              >Archiver dans la boutique</span
             >
             <span v-else>Mettre à jour</span>
           </Button>
