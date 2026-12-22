@@ -76,6 +76,13 @@ export function getSeeMoreButton(): HTMLButtonElement | null {
   return seeMoreButton || null;
 }
 
+/** Like `textContent`, but keeps the line breaks that `<br>` elements show. */
+function getElementText(element: Element): string {
+  const copy = element.cloneNode(true) as Element;
+  copy.querySelectorAll("br").forEach((br) => br.replaceWith("\n"));
+  return copy.textContent ?? "";
+}
+
 export async function getDescription(): Promise<string> {
   // Try multiple selectors for description
   // Check for "See more" button and click it
@@ -101,7 +108,7 @@ export async function getDescription(): Promise<string> {
     const elem = document.querySelectorAll(selector);
 
     if (elem.length > 0) {
-      return elem[0].textContent?.trim() || "";
+      return getElementText(elem[0]).trim();
     }
   }
 
