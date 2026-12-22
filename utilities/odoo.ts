@@ -13,6 +13,8 @@ const CATEGORY_ID_CACHE: Map<string, number> = new Map();
 const PUBLIC_CATEGORY_ID_CACHE: Map<string, number> = new Map();
 const TAX_ID_CACHE: Map<string, number> = new Map();
 const DEFAULT_IMAGE_VERTICAL_CROP_RATIO = 0.06;
+// Without a condition on `active`, Odoo leaves the archived records out.
+const ARCHIVED_TOO = ["active", "in", [true, false]];
 
 export enum OdooProductState {
   NOT_FOUND = "not_found",
@@ -195,8 +197,9 @@ export async function getAllProducts(): Promise<
     ResponseSchema.parse(
       await requestOdoo("product.template", "search_read", {
         fields: ["display_name", "default_code", "active"],
-        domain: [],
-        order: "id",
+        domain: [ARCHIVED_TOO],
+        // The last record of a code wins: keep the same one as the search.
+        order: "active asc, id asc",
         offset,
         limit,
       }),
@@ -479,7 +482,8 @@ async function searchProduct(product: CombinedProduct): Promise<number | null> {
   try {
     const reponse = await requestOdoo("product.template", "search_read", {
       fields: ["display_name", "default_code"],
-      domain: [["default_code", "=", product.identifier]],
+      domain: [["default_code", "=", product.identifier], ARCHIVED_TOO],
+      order: "active desc, id desc",
     });
 
     const records = SearchResponseSchema.parse(reponse);
@@ -845,7 +849,7 @@ async function updateProduct(
 
   await requestOdoo("product.template", "write", {
     ids: [productId],
-    vals: productData,
+    vals: { ...productData, active: true },
   });
   await setProductStock(productId);
 
