@@ -13,3 +13,16 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # TypeScript 7 drops the JS compiler API that vue-tsc requires, and
+      # typescript-eslint supports TypeScript below 6.1 only.
+      - dependency-name: "typescript"
+        versions: [">= 7.0.0"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: ci
+      include: scope

@@ -4,30 +4,20 @@ A browser extension built with WXT and Vue 3 to automatically scrape and track l
 
 ## Features
 
-- 🤖 **Automatic Scraping**: Automatically extracts listings when you visit a leboncoin.fr profile page
-- 👤 **Profile-Based Storage**: Saves listings separately for each profile
-- 💾 **Local Storage**: All data is stored in browser's local storage
-- 📊 **View & Filter**: Browse saved listings with sorting and filtering options
-- 🎨 **Modern UI**: Built with Vue 3 and Tailwind CSS
+- **Collection on request**: the extension reads the listings of a profile, and the details of a listing, only when you press a button
+- **Profile-based storage**: saves the listings separately for each profile, in the storage of the browser
+- **Views**: sort, filter and search the saved listings
+- **Odoo export**: sends the listings to the former Odoo shop
 
-## How to Use
+## How to use
 
-1. **Install the extension** in your browser
-2. **Navigate** to any leboncoin.fr profile page (e.g., `https://www.leboncoin.fr/profile/USERNAME`)
-3. **Wait a moment** - the extension will automatically scrape the listings
-4. **View** your saved listings by clicking the extension icon in your browser toolbar
+1. Install the extension in your browser.
+2. Open the settings tab. Enter the address and the API key of the shop.
+3. Open your profile page on leboncoin.fr. Press « Ajouter ce profil », reload the page, then press « Récupérer toutes les annonces ».
+4. Open a listing. Press « Récupérer les détails de ce produit ».
+5. Open the extension from the browser toolbar to see and export the listings.
 
-The scraping happens automatically - no button to click!
-
-## Features in the Popup
-
-- **Profile Selector**: Switch between different scraped profiles
-- **Sort** listings by date or price
-- **Filter** by status (Active, Sold, Removed)
-- **Refresh** to reload profiles
-- **Delete** individual profiles or all data
-- **Click** any listing to open it in a new tab
-- **Last Scraped** time displayed for each profile
+The export is blocked for a listing whose price is missing or unreadable.
 
 ## Development
 
@@ -51,9 +41,8 @@ npm run build
 
 ## Architecture
 
-- **Content Script**: Detects profile pages and automatically scrapes listings
-- **Background Script**: Manages storage and merges data per profile
-- **Popup**: Vue 3 interface to view and manage scraped data
+- **Content script**: adds the buttons on profile pages and listing pages
+- **Popup, side panel and main page**: Vue 3 interface for the saved data and the export
 
 ## Tech Stack
 

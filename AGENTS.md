@@ -32,10 +32,13 @@ record when you take a new one.
 | `npm run build`, `npm run zip` | Production build and store package |
 | `npm run compile` | Type check (`vue-tsc`) |
 | `npm run lint` | ESLint |
+| `npm test` | Unit tests (Vitest, in `tests/`) |
 
 ## Rules
 
 - Never store or log Leboncoin session cookies, API keys or personal data of buyers.
+- Click on Leboncoin pages only after the seller presses a button
+  ([0010](docs/decisions/0010-act-on-leboncoin-on-request-only.md)).
 - The interface is in French, with correct accents; never use the em dash (the long dash).
 - Commit directly on `main`, with Conventional Commits messages in English. Do not mention AI
   tools or assistants, and add no `Co-Authored-By` or "Generated with" lines.
