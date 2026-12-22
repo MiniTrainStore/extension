@@ -4,6 +4,7 @@ import { CombinedProduct, ProductState } from "@/utilities/settings";
 import { getTagsForProduct } from "@/utilities/tag";
 import { z } from "zod";
 import { getWeightFromProduct } from "@/utilities/weight";
+import { readAllPages } from "@/utilities/odoo-pages";
 import { hasPrice, MISSING_PRICE_MESSAGE } from "@/utilities/price";
 
 // Caches
@@ -190,12 +191,17 @@ export async function getAllProducts(): Promise<
     }),
   );
 
-  const response = await requestOdoo("product.template", "search_read", {
-    fields: ["display_name", "default_code", "active"],
-    domain: [["display_name", "ilike", "a%"]], // Example: fetch all products with default_code starting with 'a'
-  });
-
-  const records = ResponseSchema.parse(response);
+  const records = await readAllPages(async (offset, limit) =>
+    ResponseSchema.parse(
+      await requestOdoo("product.template", "search_read", {
+        fields: ["display_name", "default_code", "active"],
+        domain: [],
+        order: "id",
+        offset,
+        limit,
+      }),
+    ),
+  );
 
   return records
     .filter(
