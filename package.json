@@ -45,5 +45,20 @@
     "vitest": "^4.1.12",
     "vue-tsc": "^3.2.4",
     "wxt": "^0.20.17"
+  },
+  "overrides": {
+    "fx-runner": {
+      "shell-quote": "^1.8.5"
+    },
+    "linkedom": {
+      "htmlparser2": "^12.0.0"
+    },
+    "node-notifier": {
+      "uuid": "^11.1.1"
+    },
+    "web-ext-run": {
+      "firefox-profile": "^4.7.1",
+      "tmp": "^0.2.6"
+    }
   }
 }
