@@ -1,4 +1,5 @@
 import { ProductDetail } from "../settings";
+import { isListingPhotoUrl } from "./photo";
 
 export function extractUsernameFromProductPage(): string | null {
   // Try to find the seller profile link
@@ -42,7 +43,7 @@ export async function getPhotoUrls(): Promise<string[]> {
   imgElements.forEach((img) => {
     const photoUrl = img.getAttribute("src");
 
-    if (photoUrl && !photos.includes(photoUrl)) {
+    if (photoUrl && isListingPhotoUrl(photoUrl) && !photos.includes(photoUrl)) {
       photos.push(photoUrl);
     }
   });

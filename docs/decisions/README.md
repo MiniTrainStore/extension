@@ -17,3 +17,4 @@ Decisions that span several repositories are in the [workspace records](https://
 | [0009](0009-stop-extending-the-odoo-code.md) | Stop extending the Odoo code | Accepted | 2026-11-17 |
 | [0010](0010-act-on-leboncoin-on-request-only.md) | Act on Leboncoin only when the seller presses a button | Accepted | 2026-12-22 |
 | [0011](0011-mark-removed-only-after-a-complete-walk.md) | Mark a listing as removed only after a complete walk | Accepted | 2026-12-22 |
+| [0012](0012-https-access-only.md) | Ask for access to HTTPS sites only | Accepted | 2026-12-24 |

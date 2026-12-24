@@ -6,6 +6,7 @@ import { z } from "zod";
 import { getWeightFromProduct } from "@/utilities/weight";
 import { readAllPages } from "@/utilities/odoo-pages";
 import { hasPrice, MISSING_PRICE_MESSAGE } from "@/utilities/price";
+import { isListingPhotoUrl } from "@/utilities/product/photo";
 
 // Caches
 const TAGS_ID_CACHE: Map<string, number> = new Map();
@@ -114,12 +115,27 @@ export interface ProductTemplateRequest {
   product_template_image_ids?: [number, number, unknown][];
 }
 
+/** The API key must not cross a network in clear text. */
+function requireEncryptedAddress(address: string): void {
+  const url = URL.canParse(address) ? new URL(address) : null;
+  const isLocal =
+    url?.protocol === "http:" &&
+    ["localhost", "127.0.0.1"].includes(url.hostname);
+
+  if (url?.protocol !== "https:" && !isLocal) {
+    throw new Error(
+      "L'adresse de l'instance Odoo doit commencer par https://.",
+    );
+  }
+}
+
 async function requestOdoo(
   model: string,
   method: string,
   params: Record<string, unknown>,
 ): Promise<unknown> {
   const settings = useSettingsStore();
+  requireEncryptedAddress(settings.odoo.value.url);
 
   const apiUrl = `${settings.odoo.value.url}/${model}/${method}`;
 
@@ -657,6 +673,10 @@ export async function downloadAndCropImageAsBase64(
   url: string,
 ): Promise<string> {
   const settings = useSettingsStore();
+
+  if (!isListingPhotoUrl(url)) {
+    throw new Error(`Not a Leboncoin photo: ${url}`);
+  }
 
   const response = await fetch(url);
   if (!response.ok) {

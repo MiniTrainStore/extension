@@ -26,7 +26,12 @@ export default defineConfig({
     description:
       "Importe les annonces Leboncoin de la boutique Mini Train Store dans la boutique.",
     permissions: ["storage", "sidePanel"],
-    host_permissions: ["<all_urls>"],
+    // The shop and the photos are on HTTPS. HTTP serves a local Odoo only.
+    host_permissions: [
+      "https://*/*",
+      "http://localhost/*",
+      "http://127.0.0.1/*",
+    ],
     sidebar_action: {
       default_panel: "sidepanel.html",
       default_title: "Mini Train Store",

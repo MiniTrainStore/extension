@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useSettingsStore } from "@/stores/settings";
-import { exportProduct, getAllProducts } from "@/utilities/odoo";
+import {
+  downloadAndCropImageAsBase64,
+  exportProduct,
+  getAllProducts,
+} from "@/utilities/odoo";
 import { CombinedProduct, ProductState } from "@/utilities/settings";
 
 afterEach(() => {
@@ -134,4 +138,42 @@ describe("update of a product", () => {
       expect(odoo.writes).toEqual([]);
     },
   );
+});
+
+describe("address of Odoo", () => {
+  it.each(["http://shop.example.com", "ftp://shop.example.com", "example"])(
+    "does not receive the API key at %j",
+    async (url) => {
+      useSettingsStore().odoo.value.url = url;
+      const fetch = vi.fn();
+      vi.stubGlobal("fetch", fetch);
+
+      await expect(getAllProducts()).rejects.toThrow("https://");
+      expect(fetch).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    "https://shop.example.com",
+    "http://localhost:8069",
+    "http://127.0.0.1:8069",
+  ])("is accepted as %j", async (url) => {
+    useSettingsStore().odoo.value.url = url;
+    vi.stubGlobal("fetch", async () => new Response("[]"));
+
+    await expect(getAllProducts()).resolves.toEqual([]);
+  });
+});
+
+describe("downloadAndCropImageAsBase64", () => {
+  it.each([
+    "http://192.168.1.1/snapshot.jpg",
+    "https://img.leboncoin.fr.example.com/b.jpg",
+  ])("does not request %j", async (url) => {
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+
+    await expect(downloadAndCropImageAsBase64(url)).rejects.toThrow();
+    expect(fetch).not.toHaveBeenCalled();
+  });
 });
