@@ -10,7 +10,7 @@ let profileButtonUi: ShadowRootContentScriptUi<void> | null = null;
 let productButtonUi: ShadowRootContentScriptUi<void> | null = null;
 
 export default defineContentScript({
-  matches: ["*://*.leboncoin.fr/*"],
+  matches: ["https://*.leboncoin.fr/*"],
   main(ctx) {
     console.log("Leboncoin scraper loaded");
 
