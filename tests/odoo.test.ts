@@ -176,4 +176,13 @@ describe("downloadAndCropImageAsBase64", () => {
     await expect(downloadAndCropImageAsBase64(url)).rejects.toThrow();
     expect(fetch).not.toHaveBeenCalled();
   });
+
+  it("follows no redirect to another address", async () => {
+    const fetch = vi.fn().mockRejectedValue(new TypeError("Failed to fetch"));
+    vi.stubGlobal("fetch", fetch);
+
+    const url = "https://img.leboncoin.fr/photo.jpg";
+    await expect(downloadAndCropImageAsBase64(url)).rejects.toThrow();
+    expect(fetch).toHaveBeenCalledWith(url, { redirect: "error" });
+  });
 });

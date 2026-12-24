@@ -678,7 +678,8 @@ export async function downloadAndCropImageAsBase64(
     throw new Error(`Not a Leboncoin photo: ${url}`);
   }
 
-  const response = await fetch(url);
+  // The address is checked before this call: a redirect would lead to an address that is not.
+  const response = await fetch(url, { redirect: "error" });
   if (!response.ok) {
     throw new Error(`Failed to download image from ${url}`);
   }
