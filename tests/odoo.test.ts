@@ -140,6 +140,31 @@ describe("update of a product", () => {
   );
 });
 
+describe("address of Odoo", () => {
+  it.each(["http://shop.example.com", "ftp://shop.example.com", "example"])(
+    "does not receive the API key at %j",
+    async (url) => {
+      useSettingsStore().odoo.value.url = url;
+      const fetch = vi.fn();
+      vi.stubGlobal("fetch", fetch);
+
+      await expect(getAllProducts()).rejects.toThrow("https://");
+      expect(fetch).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    "https://shop.example.com",
+    "http://localhost:8069",
+    "http://127.0.0.1:8069",
+  ])("is accepted as %j", async (url) => {
+    useSettingsStore().odoo.value.url = url;
+    vi.stubGlobal("fetch", async () => new Response("[]"));
+
+    await expect(getAllProducts()).resolves.toEqual([]);
+  });
+});
+
 describe("downloadAndCropImageAsBase64", () => {
   it.each([
     "http://192.168.1.1/snapshot.jpg",
