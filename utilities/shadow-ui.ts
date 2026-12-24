@@ -20,6 +20,8 @@ export async function setupShadowUi(
     name: "mini-train-store-ui",
     position: "overlay",
     anchor: "body",
+    // With an open root, a script of the page could press the buttons.
+    mode: "closed",
     onMount: (container) => {
       // Inject Tailwind CSS into Shadow DOM
       const style = document.createElement("style");
