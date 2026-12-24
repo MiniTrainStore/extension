@@ -1,6 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useSettingsStore } from "@/stores/settings";
-import { exportProduct, getAllProducts } from "@/utilities/odoo";
+import {
+  downloadAndCropImageAsBase64,
+  exportProduct,
+  getAllProducts,
+} from "@/utilities/odoo";
 import { CombinedProduct, ProductState } from "@/utilities/settings";
 
 afterEach(() => {
@@ -134,4 +138,17 @@ describe("update of a product", () => {
       expect(odoo.writes).toEqual([]);
     },
   );
+});
+
+describe("downloadAndCropImageAsBase64", () => {
+  it.each([
+    "http://192.168.1.1/snapshot.jpg",
+    "https://img.leboncoin.fr.example.com/b.jpg",
+  ])("does not request %j", async (url) => {
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+
+    await expect(downloadAndCropImageAsBase64(url)).rejects.toThrow();
+    expect(fetch).not.toHaveBeenCalled();
+  });
 });

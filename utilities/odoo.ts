@@ -6,6 +6,7 @@ import { z } from "zod";
 import { getWeightFromProduct } from "@/utilities/weight";
 import { readAllPages } from "@/utilities/odoo-pages";
 import { hasPrice, MISSING_PRICE_MESSAGE } from "@/utilities/price";
+import { isListingPhotoUrl } from "@/utilities/product/photo";
 
 // Caches
 const TAGS_ID_CACHE: Map<string, number> = new Map();
@@ -657,6 +658,10 @@ export async function downloadAndCropImageAsBase64(
   url: string,
 ): Promise<string> {
   const settings = useSettingsStore();
+
+  if (!isListingPhotoUrl(url)) {
+    throw new Error(`Not a Leboncoin photo: ${url}`);
+  }
 
   const response = await fetch(url);
   if (!response.ok) {
